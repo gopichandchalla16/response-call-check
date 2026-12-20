@@ -49,7 +49,7 @@ After changing a prompt, record fresh output with the same inputs and keep the e
 
 ## What counts as a match?
 
-- Function names, order, number and argument values must match. Object key order is ignored. Array order matters. The comparison distinguishes `true`, `1` and `1.0`.
+- Function names, order, number and argument values must match. Object key order is ignored. Array order matters. The comparison distinguishes `true`, `1` and `1.0`. Decimal values compare exactly, so `1.20` matches `1.2` while `1.0000000000000001` differs from `1.0`. Numbers that overflow a Python float are rejected when written with a fraction or exponent.
 - Each call needs a unique nonempty call ID within its response. A supplied status must be completed.
 - An empty expected list tests that no function call was requested. Messages and reasoning are ignored. Unsupported output types fail the check.
 - Reports omit argument values. The input files themselves may still contain sensitive data.

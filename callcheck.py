@@ -3,6 +3,8 @@
 import argparse
 import json
 import sys
+from decimal import Decimal, InvalidOperation
+from math import isfinite
 from pathlib import Path
 
 
@@ -19,15 +21,33 @@ def unique_keys(pairs):
     return result
 
 
+def exact_decimal(token):
+    if not isfinite(float(token)):
+        raise ValueError("number out of range")
+    try:
+        return Decimal(token)
+    except InvalidOperation as exc:
+        raise ValueError("invalid decimal") from exc
+
+
 def decode(text):
     return json.loads(
-        text, object_pairs_hook=unique_keys, parse_constant=reject_constant
+        text,
+        object_pairs_hook=unique_keys,
+        parse_constant=reject_constant,
+        parse_float=exact_decimal,
     )
 
 
 def canonical(value):
     # JSON distinguishes true from 1, unlike Python equality.
-    return json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":"))
+    if isinstance(value, dict):
+        return {key: canonical(v) for key, v in value.items()}
+    if isinstance(value, list):
+        return [canonical(v) for v in value]
+    if isinstance(value, float):
+        value = exact_decimal(str(value))
+    return type(value), value
 
 
 def check(case):

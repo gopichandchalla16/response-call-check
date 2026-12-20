@@ -71,6 +71,25 @@ class Checks(unittest.TestCase):
     def test_json_types(self):
         self.assertTrue(run(item(raw='{"key":true}')))
 
+    def test_decimal_precision(self):
+        for actual, target, matches in [
+            ("1.0000000000000001", "1.0", False),
+            ("1.0", "1.0000000000000001", False),
+            ("1e-400", "0.0", False),
+            ("1.20", "1.2", True),
+            ("1e0", "1", False),
+        ]:
+            with self.subTest(actual=actual, target=target):
+                want = [{"name": "lookup", "arguments": {"key": [decode(target)]}}]
+                errors = run(item(raw='{"key":[' + actual + "]}"), want=want)
+                self.assertEqual(
+                    errors, [] if matches else ["call 1: arguments differ"]
+                )
+
+    def test_python_float(self):
+        want = [dict(expected, arguments={"key": 0.1})]
+        self.assertEqual(run(item(raw='{"key":0.10}'), want=want), [])
+
     def test_incomplete_response(self):
         self.assertTrue(run(want=[], status="incomplete"))
 
