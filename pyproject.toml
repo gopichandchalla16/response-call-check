@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "response-call-check"
+version = "0.1.0"
+description = "Check recorded OpenAI Responses API function calls offline"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+response-call-check = "callcheck:main"
+
+[project.urls]
+Repository = "https://github.com/gopichandchalla16/response-call-check"
+
+[tool.setuptools]
+py-modules = ["callcheck"]

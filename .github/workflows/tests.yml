@@ -20,3 +20,11 @@ jobs:
         run: |
           python -m pip install openai==3.74.1
           python -m unittest test_sdk
+      - name: Test installed command outside the source tree
+        run: |
+          python -m pip install .
+          cd "$RUNNER_TEMP"
+          response-call-check "$GITHUB_WORKSPACE/examples/pass.jsonl"
+          status=0
+          response-call-check "$GITHUB_WORKSPACE/examples/regression.jsonl" --json || status=$?
+          test "$status" = 1

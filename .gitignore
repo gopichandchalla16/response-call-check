@@ -2,3 +2,7 @@ __pycache__/
 .env*
 private-fixtures/
 .ruff_cache/
+.venv/
+dist/
+build/
+*.egg-info/

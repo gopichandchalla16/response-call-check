@@ -20,6 +20,17 @@ Line 1 call 1: arguments differ | call 2: unexpected function call
 0/1 passed
 ```
 
+## Run from another project
+
+In an activated Python 3.11+ virtual environment, install from your local clone.
+
+```sh
+python -m pip install /path/to/response-call-check
+response-call-check private-fixtures/orders.jsonl --json
+```
+
+Replace the example paths with your clone and saved cases. Installation may download build tools. The installed command has no runtime dependencies beyond Python. In CI, run it after your application records fresh responses for a fixed set of test inputs. A nonzero exit stops the job.
+
 ## Check your own workflow
 
 Save one object per line in a local UTF-8 JSONL file. Use synthetic data or remove sensitive values from both sides before sharing a case.
