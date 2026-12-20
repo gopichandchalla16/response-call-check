@@ -1,0 +1,4 @@
+__pycache__/
+.env*
+private-fixtures/
+.ruff_cache/

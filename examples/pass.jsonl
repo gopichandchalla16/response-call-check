@@ -1,0 +1,2 @@
+{"expected":[{"name":"lookup_order","arguments":{"order":42}}],"response":{"status":"completed","output":[{"type":"function_call","call_id":"a","name":"lookup_order","arguments":"{\"order\":42}"}]}}
+{"expected":[],"response":{"output":[{"type":"message"}]}}
