@@ -15,11 +15,11 @@ except ModuleNotFoundError as exc:
 @unittest.skipIf(openai is None, "optional OpenAI SDK test")
 class SDKTest(unittest.TestCase):
     def test_recorded_call(self):
-        import httpx
+        import httpx2
 
         def reply(request):
             self.assertEqual(request.url.path, "/v1/responses")
-            return httpx.Response(
+            return httpx2.Response(
                 200,
                 json={
                     "id": "resp_test",
@@ -41,7 +41,7 @@ class SDKTest(unittest.TestCase):
         with openai.OpenAI(
             api_key="unused",
             base_url="https://example.invalid/v1",
-            http_client=httpx.Client(transport=httpx.MockTransport(reply)),
+            http_client=httpx2.Client(transport=httpx2.MockTransport(reply)),
         ) as client:
             response = client.responses.create(model="mock", input="Check order 42")
         case = {
